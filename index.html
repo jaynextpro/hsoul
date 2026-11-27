@@ -3,25 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heissel Medina — Diseñadora gráfica · hsoul Creative Lab</title>
+<title>Heissel Medina · Diseñadora gráfica · hsoul Creative Lab</title>
 <meta name="description" content="Portafolio de Heissel Medina, diseñadora gráfica salvadoreña en San Miguel, El Salvador. Branding e identidad visual, diseño para redes sociales, gran formato, invitaciones digitales y diseño editorial.">
 <meta name="theme-color" content="#223dcc">
+<link rel="canonical" href="https://hsoul.ink/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Heissel Medina — Diseñadora gráfica">
+<meta property="og:url" content="https://hsoul.ink/">
+<meta property="og:title" content="Heissel Medina · Diseñadora gráfica">
 <meta property="og:description" content="Diseño gráfico y multimedia: creatividad, estrategia y diseño. San Miguel, El Salvador.">
 <meta property="og:site_name" content="hsoul Creative Lab">
 <meta property="og:locale" content="es_SV">
-<meta property="og:image" content="assets/img/marca/social-share.jpg">
+<meta property="og:image" content="https://hsoul.ink/assets/img/marca/social-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="hsoul Creative Lab · Diseño gráfico &amp; multimedia">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hsoul.ink/assets/img/marca/social-share.jpg">
 <link rel="icon" href="assets/img/marca/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="assets/img/marca/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/img/marca/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/site.css">
+<script>
+/* tema e idioma guardados: se aplican antes de pintar para que no haya destello */
+(function (d) {
+  try {
+    if (localStorage.getItem('hs-theme') === 'dark') d.setAttribute('data-theme', 'dark');
+    if (localStorage.getItem('hs-lang') === 'en') {
+      d.lang = 'en';
+      d.classList.add('i18n-wait');
+      setTimeout(function () { d.classList.remove('i18n-wait'); }, 1500);
+    }
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<script defer src="assets/js/en.js"></script>
 <script defer src="assets/js/site.js"></script>
-<noscript><style>.page[hidden]{display:block!important}.curtain,.nav__burger{display:none}.io,.values__item,.proc__name{opacity:1!important;transform:none!important}.proc__num{transform:none!important}.proc__steps::before{transform:none!important}.sr{opacity:1!important;transform:none!important}</style></noscript>
+<noscript><style>.page[hidden]{display:block!important}.curtain,.nav__burger{display:none}.io,.values__item,.proc__name{opacity:1!important;transform:none!important}.proc__num{transform:none!important}.proc__steps::before{transform:none!important}.sr{opacity:1!important;transform:none!important}.nav__tools{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -30,32 +47,42 @@
 <!-- ===================== NAVEGACIÓN (fija) ===================== -->
 <header class="nav" id="nav">
 <div class="nav__in">
-<a class="nav__logo" href="#/inicio" aria-label="hsoul Creative Lab, ir al inicio"><img src="assets/img/marca/hsoul-mark-blue.svg" alt="" width="781" height="280"></a>
+<a class="nav__logo" href="#inicio" aria-label="hsoul Creative Lab, ir al inicio"><img class="logo-l" src="assets/img/marca/hsoul-mark-blue.svg" alt="" width="781" height="280"><img class="logo-d" src="assets/img/marca/hsoul-mark-white.svg" alt="" width="781" height="280"></a>
 <nav class="nav__links" aria-label="Principal">
 <span class="nav__ind" id="nav-ind" aria-hidden="true"></span>
-<a class="nav__link" href="#/inicio" data-nav="inicio">Inicio</a>
-<a class="nav__link" href="#/sobre-mi" data-nav="sobre-mi">Sobre mí</a>
-<a class="nav__link" href="#/servicios" data-nav="servicios">Servicios</a>
-<a class="nav__link" href="#/proyectos" data-nav="proyectos">Portafolio</a>
-<a class="nav__link" href="#/proceso" data-nav="proceso">Proceso</a>
-<a class="nav__link" href="#/contacto" data-nav="contacto">Contacto</a>
+<a class="nav__link" href="#inicio" data-nav="inicio">Inicio</a>
+<a class="nav__link" href="#sobre-mi" data-nav="sobre-mi">Sobre mí</a>
+<a class="nav__link" href="#servicios" data-nav="servicios">Servicios</a>
+<a class="nav__link" href="#proyectos" data-nav="proyectos">Portafolio</a>
+<a class="nav__link" href="#proceso" data-nav="proceso">Proceso</a>
+<a class="nav__link" href="#contacto" data-nav="contacto">Contacto</a>
 </nav>
-<a class="btn btn--blue btn--sm nav__cta" href="#/contacto">Hablemos <svg class="ico ico--go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<div class="nav__tools">
+<div class="lang" role="group" aria-label="Idioma">
+<button type="button" class="lang__btn is-active" data-lang="es" lang="es" aria-pressed="true">ESP</button>
+<button type="button" class="lang__btn" data-lang="en" lang="en" aria-pressed="false">ENG</button>
+</div>
+<button type="button" class="theme" id="theme" aria-label="Activar modo oscuro" title="Activar modo oscuro">
+<svg class="ico theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/></svg>
+<svg class="ico theme__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+</button>
+</div>
+<a class="btn btn--blue btn--sm nav__cta" href="#contacto">Hablemos <svg class="ico ico--go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <button type="button" class="nav__burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
 </div>
 </header>
 
 <div class="menu" id="menu" hidden>
 <nav class="menu__links" aria-label="Menú">
-<a class="menu__link" href="#/inicio" data-nav="inicio"><span>01</span>Inicio</a>
-<a class="menu__link" href="#/sobre-mi" data-nav="sobre-mi"><span>02</span>Sobre mí</a>
-<a class="menu__link" href="#/servicios" data-nav="servicios"><span>03</span>Servicios</a>
-<a class="menu__link" href="#/proyectos" data-nav="proyectos"><span>04</span>Portafolio</a>
-<a class="menu__link" href="#/proceso" data-nav="proceso"><span>05</span>Proceso</a>
-<a class="menu__link" href="#/contacto" data-nav="contacto"><span>06</span>Contacto</a>
+<a class="menu__link" href="#inicio" data-nav="inicio"><span>01</span>Inicio</a>
+<a class="menu__link" href="#sobre-mi" data-nav="sobre-mi"><span>02</span>Sobre mí</a>
+<a class="menu__link" href="#servicios" data-nav="servicios"><span>03</span>Servicios</a>
+<a class="menu__link" href="#proyectos" data-nav="proyectos"><span>04</span>Portafolio</a>
+<a class="menu__link" href="#proceso" data-nav="proceso"><span>05</span>Proceso</a>
+<a class="menu__link" href="#contacto" data-nav="contacto"><span>06</span>Contacto</a>
 </nav>
 <div class="menu__foot">
-<a class="btn btn--lime" href="#/contacto">Hablemos <svg class="ico ico--go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn btn--lime" href="#contacto">Hablemos <svg class="ico ico--go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <a class="menu__mail" href="mailto:mheissoulsv@gmail.com">mheissoulsv@gmail.com</a>
 <div class="soc soc--light" data-social></div>
 </div>
@@ -73,8 +100,8 @@
 <h1 class="hero2__title page-title" tabindex="-1"><span class="mask"><span class="ln d1 hero2__hello">Hola, soy</span></span><span class="mask"><span class="ln d2">Heissel Medina</span></span></h1>
 <p class="hero2__lead rv d4">Creo ideas, diseño soluciones y doy vida a proyectos creativos.</p>
 <div class="btns rv d5">
-<a class="btn btn--blue" href="#/proyectos">Ver mi portafolio <svg class="ico ico--go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<a class="btn btn--ghost" href="#/sobre-mi">Conocer más</a>
+<a class="btn btn--blue" href="#proyectos">Ver mi portafolio <svg class="ico ico--go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn btn--ghost" href="#sobre-mi">Conocer más</a>
 </div>
 </div>
 <div class="hero2__art">
@@ -93,7 +120,7 @@
 <span class="pill">Sobre mí</span>
 <h2 class="h2">Mi historia</h2>
 <p class="story__p">Soy Heissel Medina, diseñadora gráfica salvadoreña. Me apasiona explorar ideas, estilos y formas de comunicar a través del diseño, creando propuestas visuales que combinan creatividad, estrategia y atención al detalle.</p>
-<a class="tlink tlink--u" href="#/sobre-mi">Saber más <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="tlink tlink--u" href="#sobre-mi">Saber más <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
 <ul class="values io">
 <li class="values__item"><span class="values__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Creatividad sin límites</li>
@@ -123,13 +150,13 @@
 <span class="pill">Portafolio</span>
 <h2 class="h2">Mis proyectos</h2>
 <p class="work__p">Una selección de mis trabajos más recientes en diferentes áreas del diseño.</p>
-<div class="btns"><a class="btn btn--blue" href="#/proyectos">Ver todos los proyectos <svg class="ico ico--go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="btns"><a class="btn btn--blue" href="#proyectos">Ver todos los proyectos <svg class="ico ico--go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div>
 <div class="bento" id="bento"></div>
 </div>
 </section>
 
-<section class="sec proc-sec" id="proceso">
+<section class="sec proc-sec" id="sec-proceso">
 <div class="wrap">
 <div class="proc io">
 <div class="proc__text">
@@ -157,7 +184,7 @@
 <span class="pill">Reseñas</span>
 <h2 class="h2">Reseñas y experiencias de clientes</h2>
 <p class="reviews__p">La confianza también forma parte de cada proyecto. En esta sección compartimos comentarios y mensajes que clientes y personas han dejado después de conocer nuestro trabajo. Sus palabras reflejan la experiencia de colaborar con Heissel Creative Lab, el cuidado puesto en cada diseño y la importancia de escuchar cada idea para convertirla en una propuesta visual. Estas reseñas son una muestra del valor que tiene crear con dedicación, comunicación y atención a los detalles.</p>
-<div class="btns"><a class="btn btn--blue" href="#/contacto">Trabajemos juntos <svg class="ico ico--go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="btns"><a class="btn btn--blue" href="#contacto">Trabajemos juntos <svg class="ico ico--go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div>
 <div class="reviews__media io">
 <svg class="marks marks--g" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 40l14 3M16 16l11 13M40 6v16"/></svg>
@@ -169,10 +196,10 @@
 
 <!-- ===================== PROYECTOS ===================== -->
 <div class="page" data-page="proyectos" hidden>
-<section style="background: #ffffff; padding: 136px 0 clamp(72px, 9vw, 136px);">
+<section style="padding: 136px 0 clamp(72px, 9vw, 136px);">
 <div class="wrap">
 <div style="display: flex; flex-direction: column; gap: 28px; margin-bottom: clamp(56px, 7vw, 96px);">
-<p class="eyebrow rv d0" style="color: #223dcc;"><svg class="spark" viewBox="660 114 117 115" aria-hidden="true" style="width: 16px; height: 16px;"><path d="M754.09,175.18l22.86-3.64-22.86-3.64c-16.31-2.6-29.1-15.07-31.77-30.99l-3.73-22.3-3.73,22.3c-2.66,15.91-15.45,28.39-31.77,30.99l-22.86,3.64,22.86,3.64c16.31,2.6,29.1,15.07,31.77,30.99l3.73,22.3,3.73-22.3c2.66-15.91,15.45-28.39,31.77-30.99Z"/></svg><span id="pcount">10 proyectos</span></p>
+<p class="eyebrow eyebrow--accent rv d0"><svg class="spark" viewBox="660 114 117 115" aria-hidden="true" style="width: 16px; height: 16px;"><path d="M754.09,175.18l22.86-3.64-22.86-3.64c-16.31-2.6-29.1-15.07-31.77-30.99l-3.73-22.3-3.73,22.3c-2.66,15.91-15.45,28.39-31.77,30.99l-22.86,3.64,22.86,3.64c16.31,2.6,29.1,15.07,31.77,30.99l3.73,22.3,3.73-22.3c2.66-15.91,15.45-28.39,31.77-30.99Z"/></svg><span id="pcount">10 proyectos</span></p>
 <h1 class="h-page page-title" tabindex="-1"><span class="mask"><span class="ln d1">Portafolio</span></span></h1>
 <p class="lead rv d2" style="max-width: 640px;">Identidad visual, redes sociales, publicidad e invitaciones digitales: propuestas que conectan marcas y momentos con las personas.</p>
 <div class="rv d3" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px;">
@@ -209,8 +236,8 @@
 <p class="lead rv d4">Soy <strong>diseñadora gráfica salvadoreña.</strong> Me apasiona explorar ideas, estilos y formas de comunicar a través del diseño, creando propuestas visuales que combinan creatividad, estrategia y atención al detalle.</p>
 <p class="lead rv d5">Desde pequeña disfrutaba dibujar y decorar absolutamente todo. Esa curiosidad por transformar mi entorno se convirtió en una pasión por la comunicación visual y en el deseo de crear diseños que transmitan ideas, conecten con las personas y aporten valor a cada proyecto.</p>
 <div class="btns rv d6">
-<a class="btn btn--blue" href="#/proyectos">Ver mi trabajo <svg class="ico ico--go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<a class="btn btn--ghost" href="#/contacto">Contáctame</a>
+<a class="btn btn--blue" href="#proyectos">Ver mi trabajo <svg class="ico ico--go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn btn--ghost" href="#contacto">Contáctame</a>
 </div>
 </div>
 </div>
@@ -223,7 +250,7 @@
 </div>
 </section>
 
-<section class="sec" style="background: #ffffff; padding-top: clamp(72px, 9vw, 136px);">
+<section class="sec" style="padding-top: clamp(72px, 9vw, 136px);">
 <div class="wrap" style="display: flex; flex-direction: column; gap: clamp(48px, 6vw, 80px);">
 <div class="sr" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start;">
 <span class="pill">Trayectoria</span>
@@ -265,22 +292,22 @@
 
 <!-- ===================== SERVICIOS ===================== -->
 <div class="page" data-page="servicios" hidden>
-<section style="background: #ffffff; padding: 136px 0 clamp(56px, 6vw, 88px);">
+<section style="padding: 136px 0 clamp(56px, 6vw, 88px);">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 28px;">
-<p class="eyebrow rv d0" style="color: #223dcc;"><svg class="spark" viewBox="660 114 117 115" aria-hidden="true" style="width: 16px; height: 16px;"><path d="M754.09,175.18l22.86-3.64-22.86-3.64c-16.31-2.6-29.1-15.07-31.77-30.99l-3.73-22.3-3.73,22.3c-2.66,15.91-15.45,28.39-31.77,30.99l-22.86,3.64,22.86,3.64c16.31,2.6,29.1,15.07,31.77,30.99l3.73,22.3,3.73-22.3c2.66-15.91,15.45-28.39,31.77-30.99Z"/></svg>¿En qué puedo ayudarte?</p>
+<p class="eyebrow eyebrow--accent rv d0"><svg class="spark" viewBox="660 114 117 115" aria-hidden="true" style="width: 16px; height: 16px;"><path d="M754.09,175.18l22.86-3.64-22.86-3.64c-16.31-2.6-29.1-15.07-31.77-30.99l-3.73-22.3-3.73,22.3c-2.66,15.91-15.45,28.39-31.77,30.99l-22.86,3.64,22.86,3.64c16.31,2.6,29.1,15.07,31.77,30.99l3.73,22.3,3.73-22.3c2.66-15.91,15.45-28.39,31.77-30.99Z"/></svg>¿En qué puedo ayudarte?</p>
 <h1 class="h-page page-title" tabindex="-1"><span class="mask"><span class="ln d1">Servicios</span></span></h1>
 <p class="lead rv d2" style="max-width: 680px;">Propuestas visuales que combinan creatividad, estrategia y atención al detalle: desde la identidad de tu marca y el contenido de tus redes hasta la invitación de tu próxima celebración.</p>
 </div>
 </section>
 <div class="tick tick--blue rv d3" aria-hidden="true"><div class="tick__track" data-marquee></div></div>
-<section class="sec" style="background: #ffffff;">
+<section class="sec">
 <div class="wrap" id="svcs"></div>
 </section>
-<section class="sec" style="background: #b1d0f9;">
+<section class="sec sec--sky">
 <div class="wrap" style="display: flex; flex-direction: column; gap: clamp(40px, 5vw, 72px);">
 <div class="sr" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start;">
 <span class="pill pill--white">Proceso</span>
-<h2 class="h2" style="color: #223dcc;">Cómo trabajo</h2>
+<h2 class="h2 h2--accent">Cómo trabajo</h2>
 </div>
 <div class="steps">
 <div class="step sr"><span class="step__num">01</span><h3 class="step__title">Escuchar</h3><p class="body">Conversamos sobre tu marca, tus objetivos y tu público para definir el brief.</p></div>
@@ -356,7 +383,7 @@
 <span class="pill pill--lime">Hablemos</span>
 <h2 class="h2">¿Creamos algo juntos?</h2>
 <p class="cta__p">¿Tienes un proyecto en mente? Me encantaría colaborar contigo.</p>
-<div class="btns"><a class="btn btn--lime" href="#/contacto">Contáctame <svg class="ico ico--go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="btns"><a class="btn btn--lime" href="#contacto">Contáctame <svg class="ico ico--go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div>
 <span class="cta__rule" aria-hidden="true"></span>
 <div class="cta__links io">
@@ -370,14 +397,14 @@
 
 <footer class="foot2">
 <div class="wrap foot2__in">
-<a class="foot2__brand" href="#/inicio" aria-label="hsoul Creative Lab, ir al inicio"><img src="assets/img/marca/hsoul-creative-lab-white.svg" alt="" width="1839" height="938" loading="lazy"><span>Heissel Medina</span></a>
+<a class="foot2__brand" href="#inicio" aria-label="hsoul Creative Lab, ir al inicio"><img src="assets/img/marca/hsoul-creative-lab-white.svg" alt="" width="1839" height="938" loading="lazy"><span>Heissel Medina</span></a>
 <nav class="foot2__nav" aria-label="Pie de página">
-<a href="#/inicio">Inicio</a>
-<a href="#/sobre-mi">Sobre mí</a>
-<a href="#/servicios">Servicios</a>
-<a href="#/proyectos">Portafolio</a>
-<a href="#/proceso">Proceso</a>
-<a href="#/contacto">Contacto</a>
+<a href="#inicio">Inicio</a>
+<a href="#sobre-mi">Sobre mí</a>
+<a href="#servicios">Servicios</a>
+<a href="#proyectos">Portafolio</a>
+<a href="#proceso">Proceso</a>
+<a href="#contacto">Contacto</a>
 </nav>
 <span class="foot2__copy">© 2026 Heissel Medina · hsoul Creative Lab. Todos los derechos reservados.</span>
 <button type="button" class="foot2__top" id="to-top" aria-label="Volver arriba"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
@@ -399,6 +426,7 @@
 <div class="curtain" id="curtain" aria-hidden="true">
 <img class="curtain__logo" src="assets/img/marca/hsoul-mark-white.svg" alt="" width="781" height="280">
 <span class="curtain__label" id="curtain-label"></span>
+<span class="curtain__sub" id="curtain-sub" hidden></span>
 </div>
 
 </div>

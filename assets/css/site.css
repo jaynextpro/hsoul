@@ -2,7 +2,7 @@
 @font-face{font-family:"Araboto";src:url("../fonts/araboto-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Araboto";src:url("../fonts/araboto-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Sloop Script";src:url("../fonts/sloop-script.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-/* Heissel — sitio web. Estilos de marca hsoul by Heissel (tokens, componentes y movimiento). */
+/* Heissel · sitio web. Estilos de marca hsoul by Heissel (tokens, componentes y movimiento). */
 :root{
   --blue:#223dcc;--lime:#d6d81f;--white:#ffffff;--sky:#b1d0f9;--lavender:#a4a1e6;--navy:#0f2491;--ink:#000000;
   --surface:#ffffff;--text:#000000;--soft:#eeede9;
@@ -16,6 +16,9 @@
   --ease-out:cubic-bezier(.2,.7,.2,1);
   --ease-io:cubic-bezier(.76,0,.24,1);
   --gutter:clamp(16px,3.4vw,48px);
+  /* velocidad de la cortina entre páginas: 1 = duración anterior (~2,2 s), .5 = la mitad.
+     site.js lee este mismo valor para sus tiempos */
+  --ct:.5;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--blue)}
@@ -28,7 +31,7 @@ button{font:inherit;color:inherit}
 /* ---------- shell ---------- */
 .site{position:relative;background:var(--white);overflow-x:clip;min-height:100vh}
 .stage{position:relative}
-.stage.is-lift{transform:translateY(-70px);opacity:.6;transition:transform .6s var(--ease-io),opacity .6s var(--ease-io)}
+.stage.is-lift{transform:translateY(-70px);opacity:.6;transition:transform calc(.75s * var(--ct)) var(--ease-io),opacity calc(.75s * var(--ct)) var(--ease-io)}
 .stage.is-out{opacity:0;transform:translateY(14px);transition:opacity .32s ease,transform .32s ease}
 .wrap{width:100%;max-width:1440px;margin-inline:auto;padding-inline:var(--gutter)}
 .sec{padding-block:clamp(72px,9vw,136px)}
@@ -45,16 +48,17 @@ button{font:inherit;color:inherit}
 .spark{display:inline-block;flex:none;width:22px;height:22px}
 .spark path{fill:var(--lime)}
 
-/* ---------- curtain (page transition) ---------- */
+/* ---------- curtain (page transition) ----------
+   Solo se usa al ir a otra sección desde la barra. Los tiempos se multiplican por --ct (:root). */
 .curtain{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:var(--blue);color:var(--white);transform:translateY(100%);visibility:hidden;pointer-events:none}
-.curtain.is-cover{visibility:visible;transform:translateY(0);transition:transform .6s var(--ease-io)}
-.curtain.is-reveal{visibility:visible;transform:translateY(-100%);transition:transform .6s var(--ease-io) .08s}
-.curtain__label{font:500 clamp(44px,6vw,80px)/1 var(--font-display);text-align:center;padding:0 24px;opacity:0;transform:translateY(24px);transition:opacity .35s ease .22s,transform .5s var(--ease-out) .22s}
-.curtain__logo{height:34px;width:auto;opacity:0;transition:opacity .35s ease .3s}
+.curtain.is-cover{visibility:visible;transform:translateY(0);transition:transform calc(.75s * var(--ct)) var(--ease-io)}
+.curtain.is-reveal{visibility:visible;transform:translateY(-100%);transition:transform calc(.75s * var(--ct)) var(--ease-io) calc(.15s * var(--ct))}
+.curtain__label{font:500 clamp(44px,6vw,80px)/1 var(--font-display);text-align:center;padding:0 24px;opacity:0;transform:translateY(24px);transition:opacity calc(.45s * var(--ct)) ease calc(.3s * var(--ct)),transform calc(.6s * var(--ct)) var(--ease-out) calc(.3s * var(--ct))}
+.curtain__logo{height:34px;width:auto;opacity:0;transition:opacity calc(.4s * var(--ct)) ease calc(.35s * var(--ct))}
 .curtain.is-cover .curtain__label{opacity:1;transform:none}
 .curtain.is-cover .curtain__logo{opacity:1}
-.curtain.is-reveal .curtain__label{opacity:0;transform:translateY(-24px);transition:opacity .25s ease,transform .4s var(--ease-io)}
-.curtain.is-reveal .curtain__logo{opacity:0;transition:opacity .2s ease}
+.curtain.is-reveal .curtain__label{opacity:0;transform:translateY(-24px);transition:opacity calc(.3s * var(--ct)) ease,transform calc(.45s * var(--ct)) var(--ease-io)}
+.curtain.is-reveal .curtain__logo{opacity:0;transition:opacity calc(.25s * var(--ct)) ease}
 
 /* ---------- buttons & links ---------- */
 .btn{--bg:var(--blue);--fg:var(--white);--bd:var(--blue);--hbg:var(--navy);--hfg:var(--white);position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 26px;border:1.5px solid var(--bd);border-radius:var(--radius-pill);background:var(--bg);color:var(--fg);font:700 15px/1 var(--font-sans);letter-spacing:.02em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:color .45s var(--ease-io),border-color .45s var(--ease-io)}
@@ -349,7 +353,7 @@ html.is-locked{overflow:hidden}
 [hidden]{display:none!important}
 
 /* =====================================================================
-   v2 — navegación superior, inicio según wireframe, pie de página
+   v2 · navegación superior, inicio según wireframe, pie de página
    ===================================================================== */
 html{scroll-padding-top:92px}
 .h2{margin:0;font:700 clamp(34px,3.8vw,54px)/1.06 var(--font-sans);letter-spacing:-.025em;color:var(--ink)}
@@ -668,7 +672,7 @@ html{scroll-padding-top:92px}
 
 
 /* =====================================================================
-   v3 — foto en el hero, abanico de proyectos en "Mi historia", reseñas,
+   v3 · foto en el hero, abanico de proyectos en "Mi historia", reseñas,
    experiencia, tipografías Araboto / Sloop Script, banners de proyecto
    ===================================================================== */
 .pill,.eyebrow,.tick__item,.hs-pill--chip,.cv__head,.pd__meta dt,.ptab__count,.menu__link span,.pcard__meta,.prow__meta,.clink__label,.pd__hint{font-family:var(--font-araboto)}
@@ -835,3 +839,120 @@ html{scroll-padding-top:92px}
    (antes, en tablet la tarjeta era una franja y recortaba media portada) */
 .pgrid .pcard__media{height:auto;aspect-ratio:4/3}
 .tool-row .tool--light{background:#fff;border:1.5px solid rgba(0,0,0,.14)}
+
+/* =====================================================================
+   v4 · cortina con subtítulo, selector de idioma (ESP / ENG) y modo oscuro
+   ===================================================================== */
+.eyebrow--accent,.h2--accent{color:var(--blue)}
+.sec--sky{background:var(--sky)}
+
+/* cortina: la sección en grande y, si es un proyecto o un servicio, su nombre debajo */
+.curtain__sub{margin-top:-4px;padding:0 24px;color:var(--sky);font:500 clamp(22px,2.5vw,34px)/1.2 var(--font-araboto);letter-spacing:.03em;text-align:center;opacity:0;transform:translateY(18px);transition:opacity calc(.45s * var(--ct)) ease calc(.42s * var(--ct)),transform calc(.6s * var(--ct)) var(--ease-out) calc(.42s * var(--ct))}
+.curtain.is-cover .curtain__sub{opacity:1;transform:none}
+.curtain.is-reveal .curtain__sub{opacity:0;transform:translateY(-18px);transition:opacity calc(.3s * var(--ct)) ease calc(.05s * var(--ct)),transform calc(.45s * var(--ct)) var(--ease-io) calc(.05s * var(--ct))}
+
+/* barra: idioma + tema. Los enlaces centran su texto: site.js les da el ancho del texto
+   más largo (español o inglés), así la barra no se mueve al cambiar de idioma */
+.nav__link{justify-content:center}
+.nav__tools{display:flex;align-items:center;gap:8px;flex:none}
+.lang{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1.5px solid var(--ink);border-radius:var(--radius-pill)}
+.lang__btn{min-width:46px;min-height:36px;padding:0 10px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink);font:700 12px/1 var(--font-araboto);letter-spacing:.08em;cursor:pointer;transition:background .35s var(--ease-io),color .35s ease}
+.lang__btn:hover{color:var(--blue)}
+.lang__btn.is-active,.lang__btn.is-active:hover{background:var(--blue);color:var(--white)}
+.theme{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1.5px solid var(--ink);border-radius:var(--radius-pill);background:transparent;color:var(--ink);cursor:pointer;transition:background .35s ease,color .35s ease,border-color .35s ease}
+.theme:hover{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.theme .ico{width:20px;height:20px;transition:transform .6s var(--ease-out)}
+.theme:hover .ico{transform:rotate(-18deg)}
+.theme__sun,.nav__logo .logo-d{display:none}
+@media (max-width: 1280px) and (min-width: 1081px){
+  .nav__in{gap:14px}
+  .nav__link{padding:0 10px}
+}
+@media (max-width: 1180px) and (min-width: 1081px){
+  .nav__cta{display:none}
+}
+@media (max-width: 1080px){
+  .nav__tools{margin-left:auto}
+  .nav__in .nav__burger{margin-left:0}
+  .nav__in{gap:10px}
+}
+@media (max-width: 380px){
+  .nav__tools{gap:6px}
+  .lang__btn{min-width:38px;padding:0 7px;font-size:11px}
+  .theme{width:40px;height:40px}
+  .nav__in .nav__burger{width:42px;height:42px}
+  .nav__logo img{height:26px}
+}
+/* inglés guardado: se oculta un instante hasta que el texto ya está traducido */
+html.i18n-wait .site{opacity:0}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+
+/* ---------- modo oscuro ----------
+   Se cambian solo las superficies blancas y los textos sobre ellas. Las bandas de marca
+   (azul, lima, navy), las etiquetas tipo sticker y las imágenes quedan igual. */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --d-bg:#0d1026;--d-bg2:#161b40;--d-fg:#eceefa;--d-muted:rgba(236,238,250,.72);
+  --d-line:rgba(236,238,250,.16);--d-rule:rgba(236,238,250,.3);--d-accent:#b1d0f9;
+  --ink:var(--d-fg);--text:var(--d-fg);--soft:#1b2048;
+}
+html[data-theme="dark"] .site,
+html[data-theme="dark"] .nav,
+html[data-theme="dark"] .story,
+html[data-theme="dark"] .svc2,
+html[data-theme="dark"] .work,
+html[data-theme="dark"] .proc-sec,
+html[data-theme="dark"] .reviews,
+html[data-theme="dark"] .cta,
+html[data-theme="dark"] .about2,
+html[data-theme="dark"] .nav__burger{background:var(--d-bg)}
+html[data-theme="dark"] :focus-visible{outline-color:var(--d-accent)}
+html[data-theme="dark"] .nav.is-scrolled{border-bottom-color:var(--d-line)}
+html[data-theme="dark"] .nav__logo .logo-l{display:none}
+html[data-theme="dark"] .nav__logo .logo-d{display:block}
+html[data-theme="dark"] .nav__ind{background:rgba(177,208,249,.16)}
+html[data-theme="dark"] .theme__moon{display:none}
+html[data-theme="dark"] .theme__sun{display:block}
+html[data-theme="dark"] .theme:hover{background:var(--d-accent);border-color:var(--d-accent);color:var(--navy)}
+html[data-theme="dark"] .lang__btn:hover{color:var(--d-accent)}
+html[data-theme="dark"] .lang__btn.is-active{background:var(--d-accent);color:var(--navy)}
+
+/* texto de acento: el azul de marca sobre fondo oscuro pasa a celeste para leerse bien */
+html[data-theme="dark"] :is(.tlink--u,.pcard:hover .pcard__name,.prow:hover .prow__name,.svc__head:hover .svc__title,.svc.is-open .svc__title,.svc__short,.step__num,.step__title,.cv__year,.pd__hint,.pd__sub,.xp__date,.xp__head:hover .xp__org,.tool-row__lvl,.hero2__title,.about2__text .hero__hello,.about2__text strong,.eyebrow--accent,.h2--accent,.proc__text .h2,.proc__name,.ptab__count,.pdx__num,.fchip:hover,.nav__link:hover,.nav__link.is-active,.marq__item){color:var(--d-accent)}
+html[data-theme="dark"] .marks path{stroke:var(--d-accent)}
+
+/* líneas */
+html[data-theme="dark"] :is(.svc,.plist,.prow,.cv__item,.xp,.xp__item,.pd__meta){border-color:var(--d-rule)}
+html[data-theme="dark"] .values{border-color:var(--d-line)}
+html[data-theme="dark"] .pdx__item+.pdx__item{border-top-color:var(--d-line)}
+html[data-theme="dark"] .pcard__media{outline-color:var(--d-line)}
+
+/* botones y controles */
+html[data-theme="dark"] .btn--ghost{--hfg:var(--d-bg)}
+html[data-theme="dark"] .seg__btn.is-active{color:var(--d-bg)}
+
+/* inicio */
+html[data-theme="dark"] .hero2{background:#121a55}
+html[data-theme="dark"] .hero2__title .hero2__hello{color:var(--d-fg)}
+html[data-theme="dark"] .wave--down{fill:var(--d-bg)}
+html[data-theme="dark"] .scard{background:var(--d-bg2);border-color:rgba(177,208,249,.16)}
+html[data-theme="dark"] .scard:hover,html[data-theme="dark"] .scard:focus-visible{background:var(--blue);border-color:var(--blue)}
+html[data-theme="dark"] .scards__more{border-color:rgba(177,208,249,.32)}
+html[data-theme="dark"] .btile__name{color:#0d1026}
+html[data-theme="dark"] .btile__name small{color:var(--blue)}
+html[data-theme="dark"] .proc{background:var(--d-bg2)}
+html[data-theme="dark"] .proc__p{color:var(--d-muted)}
+html[data-theme="dark"] .proc__desc{color:var(--d-muted)}
+html[data-theme="dark"] .proc__steps::before{background:var(--d-accent)}
+html[data-theme="dark"] .proc__num{border-color:var(--d-accent);background:var(--d-bg);color:var(--d-accent)}
+html[data-theme="dark"] .proc__step:hover .proc__num{background:var(--d-accent);color:var(--navy)}
+html[data-theme="dark"] .reviews__zoom{background:var(--d-bg2)}
+html[data-theme="dark"] .quote{background:#1c1f52;color:var(--lavender)}
+
+/* servicios */
+html[data-theme="dark"] .sec--sky{background:var(--d-bg2)}
+html[data-theme="dark"] .step{border-top-color:var(--d-accent)}
+
+/* portafolio y proyectos: las etiquetas blancas tipo sticker mantienen el texto oscuro */
+html[data-theme="dark"] .hs-tag{color:#0d1026}
+html[data-theme="dark"] .next__card{color:#0d1026}
